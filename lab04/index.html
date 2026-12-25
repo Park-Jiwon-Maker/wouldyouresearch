@@ -16,23 +16,23 @@
  <div class="kick">직접 해보기 04</div>
  <h1>표범 무늬의 원소 세기</h1>
  <div class="meta">약 30분 · 브라우저에서 코드 없이 · Python 선택</div>
- <p class="lede">체야바 폭포의 돌에는 표범 무늬 같은 반점이 있다. 퍼서비어런스의 PIXL이 그 위에서 점 1,649개의 원소를 쟀다. 반점의 테두리와 속은 바탕과 얼마나 다른가? 연구진이 고른 구역 목록으로 평균을 내고 바탕으로 나누어, 책 오른쪽 쪽의 배수를 직접 다시 만든다.</p>
+ <p class="lede">체야바 폭포라는 돌에는 표범 무늬 같은 반점이 있습니다. 퍼서비어런스는 PIXL로 그 위의 점 1,649개에서 원소를 쟀습니다. 반점의 테두리와 속은 바탕과 얼마나 다를까요? 연구진이 고른 구역 목록대로 평균을 내고 바탕 평균으로 나누어, 책의 오른쪽 쪽에 있는 배수를 직접 구해 보세요.</p>
 </div>
 
 <section>
- <h2><span class="n">1</span>출처부터 확인한다</h2>
- <p class="sub">그래프보다 먼저 읽어야 할 것: 이 자료는 어디서, 무엇으로, 어떻게 만들어졌는가.</p>
+ <h2><span class="n">1</span>출처부터 확인하기</h2>
+ <p class="sub">그래프를 보기 전에, 이 자료를 어디서 무엇으로 어떻게 만들었는지 먼저 확인하세요.</p>
  <table class="prov">
   <tr><td>자료</td><td>NASA 행성자료시스템(PDS) 지구과학 노드, 퍼서비어런스 PIXL 체야바 폭포 자료 묶음. <a href="https://doi.org/10.17189/vth5-0676">doi:10.17189/vth5-0676</a> · 미국 정부 공공 자료(출처 표기)</td></tr>
-  <tr><td>무엇을 쟀나</td><td>2024년 6월 23일(sol 1188), 돌 표면을 X선으로 훑어 점마다 낸 산화물 함량(wt%). 두 검출기 합. 점의 위치는 PIXL 본 묶음의 빔 위치 표에서 가져왔고, ‘테두리·양귀비씨’, ‘반점 속’, ‘인산철 없는 바탕’ 구역 목록은 연구진이 정한 것이다.</td></tr>
-  <tr><td>이 페이지의 처리</td><td>표 세 개를 PMC 번호로 이어 하나로 묶었다(<span class="mono">points.csv</span>, 1,649행). 띠가 가로로 놓이도록 좌표를 돌렸을 뿐 값은 원본 그대로다. 평균은 점별 단순 평균이고 가중이나 보정은 없다. 논문 보충 자료(CC BY-NC-ND)는 쓰지 않았다.</td></tr>
+  <tr><td>무엇을 쟀나</td><td>2024년 6월 23일(sol 1188), 돌 표면을 X선으로 훑어 점마다 구한 산화물 함량(wt%)입니다. 두 검출기의 신호를 합쳤습니다. 점의 위치는 PIXL 본 묶음의 빔 위치 표에서 가져왔고, ‘테두리·양귀비씨’, ‘반점 속’, ‘인산철 없는 바탕’ 구역 목록은 연구진이 정한 것입니다.</td></tr>
+  <tr><td>이 페이지의 처리</td><td>표 세 개를 PMC 번호로 이어 하나로 묶었습니다(<span class="mono">points.csv</span>, 1,649행). 띠가 가로로 놓이도록 좌표만 돌렸고 값은 원본 그대로입니다. 평균은 점별 단순 평균이고, 가중치를 주거나 보정하지 않았습니다. 논문 보충 자료(CC BY-NC-ND)는 쓰지 않았습니다.</td></tr>
   <tr><td>파일 지문</td><td class="mono" id="hashes">—</td></tr>
  </table>
 </section>
 
 <section>
- <h2><span class="n">2</span>원소 지도와 배수를 직접 본다</h2>
- <p class="sub">산화물과 구역을 골라 본다. 지도는 고른 산화물이 진할수록 많은 곳이고, 짙은 점이 고른 구역이다. 배수 = 구역 평균 ÷ 바탕 평균.</p>
+ <h2><span class="n">2</span>원소 지도와 배수를 직접 보기</h2>
+ <p class="sub">산화물과 구역을 골라 보세요. 지도에서 색이 진할수록 그 산화물이 많고, 짙은 점이 고른 구역입니다. 배수 = 구역 평균 ÷ 바탕 평균.</p>
  <div class="controls">
   <div class="ctl"><label for="ox">산화물</label>
    <select id="ox">
@@ -64,34 +64,34 @@
 <section>
  <h2><span class="n">3</span>해 볼 일</h2>
  <ol class="steps">
-  <li><span><b>자료를 받는다.</b> 산화물 표(파일명에 rqc, 두 검출기 합)와 구역 목록 셋, 위치 표를 확인한다. 이 페이지는 이미 하나로 묶어 두었다.</span></li>
-  <li><span><b>점과 구역을 잇는다.</b> 산화물을 P₂O₅로 두고 ‘테두리·양귀비씨’를 고른다. 진한 고리가 어디 있는가? ‘반점 속’을 고르면 어느 점이 짙어지는가?</span></li>
-  <li><span><b>세 무리의 평균을 낸다.</b> 아래 표의 바탕 502점·테두리 243점·반점 속 43점에서 FeO-T, P₂O₅, SO₃, CaO 평균을 읽는다.</span></li>
-  <li><span><b>바탕으로 나눈다.</b> 테두리와 속의 배수를 비교한다. 어느 원소가 어디에 몰렸는가? 니켈(NiO)은 어떤가?</span></li>
-  <li><span><b>함정을 점검한다.</b> ‘띠 전체’의 SO₃와 CaO 평균을 본다. 오른쪽 끝의 흰 맥을 빼면 값이 어떻게 바뀌는가? 구역 목록에는 머리줄이 없어 첫 줄도 점 번호다.</span></li>
+  <li><span><b>자료를 받으세요.</b> 산화물 표(파일명에 rqc, 두 검출기 합)와 구역 목록 셋, 위치 표를 확인하세요. 이 페이지에서는 이미 하나로 묶어 두었습니다.</span></li>
+  <li><span><b>점과 구역을 이으세요.</b> 산화물을 P₂O₅로 두고 ‘테두리·양귀비씨’를 고르세요. 진한 고리가 어디 있나요? ‘반점 속’을 고르면 어느 점이 짙어지나요?</span></li>
+  <li><span><b>세 무리의 평균을 내세요.</b> 아래 표의 바탕 502점·테두리 243점·반점 속 43점에서 FeO-T, P₂O₅, SO₃, CaO 평균을 읽으세요.</span></li>
+  <li><span><b>바탕으로 나누세요.</b> 테두리와 속의 배수를 비교하세요. 어느 원소가 어디에 몰렸나요? 니켈(NiO)은 어떤가요?</span></li>
+  <li><span><b>함정을 점검하세요.</b> ‘띠 전체’의 SO₃와 CaO 평균을 보세요. 오른쪽 끝의 흰 맥을 빼면 값이 어떻게 바뀌나요? 구역 목록에는 머리줄이 없으니 첫 줄도 점 번호입니다.</span></li>
  </ol>
 </section>
 
 <section>
- <h2><span class="n">4</span>예상 결과와 비교한다</h2>
- <p class="sub">책 4장 오른쪽 쪽의 숫자다. 맥 빼기를 켰다면 띠 전체의 값이 달라지는 것이 정상이다. 무엇이 달라졌는지가 이 실습의 핵심이다.</p>
+ <h2><span class="n">4</span>예상 결과와 비교하기</h2>
+ <p class="sub">책 4장의 오른쪽 쪽에 있는 숫자입니다. 맥 빼기를 켰다면 띠 전체의 값이 달라지는 것이 정상입니다. 무엇이 얼마나 달라졌는지 살펴보세요.</p>
  <div class="expect">
-  <h3>테두리엔 인이, 속엔 황이 두 배 가까이 몰렸다</h3>
+  <h3>테두리엔 인이, 속엔 황이 두 배 가까이 몰렸습니다</h3>
   <div id="cmp"></div>
-  <p class="note">비교 조건: 바탕 = 인산철 없는 이암 502점 평균을 1로 놓은 배수. 예: P₂O₅ 3.34% ÷ 1.75% = 1.90. 반점 속에서 황은 늘고 칼슘은 줄었다. 늘어난 황은 맥의 황산칼슘이 아니라 철과 묶인 황, 곧 황화철을 가리킨다. 테두리에서 인과 철이 함께 느는 것은 인산철과 어울린다. 다만 이 계산은 ‘측정’ 계단이다. 원소가 몰렸다는 것만으로 광물 이름을 정할 수 없고, 생명은 더욱 말할 수 없다.</p>
+  <p class="note">비교 조건: 바탕 = 인산철 없는 이암 502점 평균을 1로 놓은 배수. 예: P₂O₅ 3.34% ÷ 1.75% = 1.90. 반점 속에서는 황이 늘고 칼슘은 줄었습니다. 그렇다면 늘어난 황은 맥의 황산칼슘이 아니라 철과 묶인 황, 곧 황화철로 볼 수 있습니다. 테두리에서는 인과 철이 함께 늘어 인산철과 잘 맞습니다. 다만 이 계산은 ‘측정’ 단계입니다. 원소가 몰렸다는 것만으로는 광물 이름을 정할 수 없고, 생명이 있었다고는 더욱 말할 수 없습니다.</p>
  </div>
  <h3 style="margin-top:22px;font-size:15px">결과가 다르다면</h3>
  <ul class="note">
-  <li>논문 보충 자료의 값(테두리 P₂O₅ 3.11%, 속 SO₃ 7.68%)은 스펙트럼을 합쳐 보정한 값이라 점 평균과 조금 다르다.</li>
-  <li>구역 목록에는 머리줄이 없다. 첫 줄을 버리면 점 수가 하나씩 모자란다(502 · 243 · 43).</li>
-  <li>‘맥 빼기’가 켜져 있으면 띠 전체의 값이 달라진다.</li>
-  <li>Python 결과가 화면과 다르면 파일 지문(SHA256)부터 비교한다.</li>
+  <li>논문 보충 자료의 값(테두리 P₂O₅ 3.11%, 속 SO₃ 7.68%)은 스펙트럼을 합쳐 보정한 값이라 점 평균과 조금 다릅니다.</li>
+  <li>구역 목록에는 머리줄이 없습니다. 첫 줄을 버리면 점 수가 하나씩 모자랍니다(502 · 243 · 43).</li>
+  <li>‘맥 빼기’가 켜져 있으면 띠 전체의 값이 달라집니다.</li>
+  <li>Python 결과가 화면과 다르면 파일 지문(SHA256)부터 비교하세요.</li>
  </ul>
 </section>
 
 <section>
  <h2><span class="n">5</span>같은 계산을 코드로</h2>
- <p class="sub">표준 라이브러리만 쓰므로 Python 3만 있으면 된다.</p>
+ <p class="sub">표준 라이브러리만 쓰므로 Python 3만 있으면 됩니다.</p>
 <pre>python3 analysis.py                                  # 테두리 P₂O₅ 배수
 python3 analysis.py --check                          # 책의 예상 결과와 비교
 python3 analysis.py --oxide NiO --region cores       # 조건을 바꿔 보기
@@ -109,16 +109,16 @@ python3 analysis.py --build                          # 브라우저용 points.cs
 
 <section>
  <h2><span class="n">6</span>연구 노트</h2>
- <p class="sub">질문은 좁게, 선택과 결과는 따로. 다른 사람이 똑같이 다시 할 수 있게 적는다.</p>
+ <p class="sub">질문은 좁게 잡고, 내가 고른 조건과 결과는 따로 적으세요. 다른 사람이 보고 똑같이 따라 할 수 있으면 됩니다.</p>
  <div id="note"></div>
 </section>
 
 <section>
  <h2>다음 걸음</h2>
- <p>니켈(NiO)의 배수도 구해 보자. 반점 속에서 1.86배가 나온다면, 2026년 니켈 논문과 비교해 읽어 볼 차례다. 원자료는 <a href="https://pds-geosciences.wustl.edu/">NASA PDS 지구과학 노드</a>에 공개되어 있다.</p>
+ <p>니켈(NiO)의 배수도 구해 보세요. 반점 속에서 1.86배가 나온다면, 2026년 니켈 논문을 찾아 비교하며 읽어 보세요. 원자료는 <a href="https://pds-geosciences.wustl.edu/">NASA PDS 지구과학 노드</a>에 공개되어 있습니다.</p>
 </section>
 </main>
-<footer><div class="wrap">《우주 리서치》 4장 「화성 돌 속의 생명 흔적」의 실습 · 자료 이용 조건은 각 출처를 따른다.</div></footer>
+<footer><div class="wrap">《우주 리서치》 4장 「화성 돌 속의 생명 흔적」의 실습 · 자료 이용 조건은 각 출처를 따릅니다.</div></footer>
 
 <script src="../assets/lab.js"></script>
 <script>
@@ -170,7 +170,7 @@ function draw(){
   Lab.plot("#plot", {series, xmin:0, xmax:12.4, ymin:0, ymax:2.4, height:250, xticks:12, minW:560,
     vlines: state.reg==="band" && state.vein ? [{x:VEIN_U, label:"맥 경계 10 mm", dash:"4 4"}] : [],
     xlabel:"띠 방향 (mm)", ylabel:`${LABEL[ox]} 지도 · 진할수록 많다(${vmax.toFixed(1)} wt% 이상은 같은 색) · 검은 점 = ${RNAME[state.reg]}`});
-  document.querySelector("#cap").textContent = `${LABEL[ox]} · ${RNAME[state.reg]} ${sel.size.toLocaleString("ko-KR")}점 강조. 측정점 ${pts.length.toLocaleString("ko-KR")}개를 가로로 돌려 놓았다.`;
+  document.querySelector("#cap").textContent = `${LABEL[ox]} · ${RNAME[state.reg]} ${sel.size.toLocaleString("ko-KR")}점 강조. 측정점 ${pts.length.toLocaleString("ko-KR")}개를 가로로 돌려 놓았습니다.`;
   const e = enrich(state.reg, ox);
   document.querySelector("#res").innerHTML =
    `<tr><th>구분</th><th>점 수</th><th>평균 (wt%)</th><th>배수 (바탕=1)</th></tr>` +
@@ -198,7 +198,7 @@ function draw(){
   const files = ["ps__1188_0772445544_000rqc__05410104308341770000___j01","pe__1188_0772443549_000rxl__05410104308341770003___j02","points"];
   const hs = await Promise.all(files.map(f=>sha8(`data/${f}.csv`)));
   document.querySelector("#hashes").textContent = ["rqc 산화물 표","빔 위치 표","points.csv"].map((n,i)=>`${n} ${hs[i]}`).join(" · ");
-  Lab.notebook("#note", "lab04", Lab.NOTE("테두리에서는 어떤 원소가, 반점 속에서는 어떤 원소가 바탕보다 몰렸나? 띠 전체 평균은 왜 믿으면 안 되나?"));
+  Lab.notebook("#note", "lab04", Lab.NOTE("테두리에서는 어떤 원소가, 반점 속에서는 어떤 원소가 바탕보다 몰렸나요? 띠 전체 평균은 왜 믿으면 안 되나요?"));
 })();
 </script>
 </body>

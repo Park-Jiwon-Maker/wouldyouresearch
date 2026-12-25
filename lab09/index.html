@@ -16,25 +16,25 @@
  <div class="kick">직접 해보기 09</div>
  <h1>341개 목록에서 표본을 직접 고르기</h1>
  <div class="meta">약 20분 · 브라우저에서 코드 없이 · Python 선택</div>
- <p class="lede">코체브스키 연구진이 공개한 341개 목록을 연다. 한 줄이 대상 하나이고, 적색편이와 그 측정 방법(분광 1, 광도 0), 4.44마이크로미터 밝기(mag444, 작을수록 밝다)가 들어 있다. 밝기 조건 하나를 거는 결정이 표본을 어떻게 바꾸는지 직접 눈금을 돌려 확인한다.</p>
+ <p class="lede">코체브스키 연구진이 공개한 341개 목록을 열어 봅니다. 한 줄이 대상 하나이고, 적색편이와 그 측정 방법(분광 1, 광도 0), 4.44마이크로미터 밝기(mag444, 작을수록 밝음)가 적혀 있습니다. 밝기 조건 하나를 걸면 표본이 어떻게 달라지는지 눈금을 움직이며 확인해 보세요.</p>
 </div>
 
 <section>
- <h2><span class="n">1</span>출처부터 확인한다</h2>
- <p class="sub">그래프보다 먼저 읽어야 할 것: 이 자료는 어디서, 무엇으로, 어떻게 만들어졌는가.</p>
+ <h2><span class="n">1</span>출처부터 확인하기</h2>
+ <p class="sub">그래프를 보기 전에 이 자료를 어디서, 무엇으로, 어떻게 만들었는지 먼저 확인하세요.</p>
  <table class="prov">
   <tr><td>자료</td><td>Kocevski, D. D. 외 (2025). 제임스웹으로 찾은 z&gt;4 작고 붉은 활동성 은하핵 후보 표(Table 3). ApJ 986, 126 · <a href="https://doi.org/10.3847/1538-4357/adbc7d">doi:10.3847/1538-4357/adbc7d</a> · 저자 저장소 <a href="https://github.com/dalekocevski/Kocevski24">dalekocevski/Kocevski24</a> (커밋 b47c187)</td></tr>
-  <tr><td>무엇인가</td><td>여러 제임스웹 조사(CEERS, PRIMER-UDS, NGDEEP 등)에서 모은 341개 목록. 무작위 표본이 아니고, 조사마다 면적과 깊이가 다르다.</td></tr>
-  <tr><td>이 페이지의 처리</td><td>원본 Table3.dat를 열 이름이 있는 CSV로 옮겼을 뿐 행을 거르거나 값을 바꾸지 않았다. 학술지 PDF는 zflag를 1=광도, 2=분광으로 적어 이 저장소판(0=광도, 1=분광)과 다르다. 실습의 숫자는 이 고정된 저장소판에 대한 것이다.</td></tr>
+  <tr><td>무엇인가</td><td>여러 제임스웹 조사(CEERS, PRIMER-UDS, NGDEEP 등)에서 모은 341개 목록입니다. 무작위 표본이 아니고, 조사마다 면적과 깊이가 다릅니다.</td></tr>
+  <tr><td>이 페이지의 처리</td><td>원본 Table3.dat를 열 이름이 있는 CSV로 옮겼을 뿐 행을 거르거나 값을 바꾸지 않았습니다. 학술지 PDF에는 zflag가 1=광도, 2=분광으로 적혀 있어 이 저장소판(0=광도, 1=분광)과 다릅니다. 실습의 숫자는 이 고정된 저장소판으로 계산했습니다.</td></tr>
   <tr><td>파일 지문</td><td class="mono" id="hashes">—</td></tr>
  </table>
 </section>
 
 <section>
- <h2><span class="n">2</span>목록을 직접 거른다</h2>
- <p class="sub">mag444 한계를 움직여 본다. 조건은 ‘&lt;’이다. 한계와 같은 밝기는 남기지 않는다.</p>
+ <h2><span class="n">2</span>목록을 직접 걸러 보기</h2>
+ <p class="sub">mag444 한계를 움직여 보세요. 조건이 ‘&lt;’이므로 한계와 밝기가 같은 대상은 빠집니다.</p>
  <div class="controls">
-  <div class="ctl"><label for="lim">mag444 &lt; <span class="val" id="limv">26.5</span></label><input type="range" id="lim" min="24" max="29" step="0.1" value="26.5"></div>
+  <div class="ctl"><label for="lim">밝기 한계 mag444 &lt; <span class="val" id="limv">26.5</span></label><input type="range" id="lim" min="24" max="29" step="0.1" value="26.5"></div>
   <div class="ctl"><label>바로 가기</label><div class="seg" id="pre"><button data-l="26">26</button><button data-l="26.5" class="on">26.5</button><button data-l="27">27</button><button data-l="99">조건 없음</button></div></div>
   <div class="ctl"><label>대상</label><div class="seg" id="meth"><button data-m="all" class="on">전체 341개</button><button data-m="spec">분광 적색편이만</button></div></div>
  </div>
@@ -47,37 +47,37 @@
 <section>
  <h2><span class="n">3</span>해 볼 일</h2>
  <ol class="steps">
-  <li><span><b>분모부터 확인한다.</b> 전체 341개, 분광 39개인지 센다. 이후 모든 비율의 분모다. (‘조건 없음’을 누른다.)</span></li>
-  <li><span><b>밝기 조건을 건다.</b> mag444 &lt; 26.5만 남긴다. 몇 개가 남고 그중 분광은 몇 개인가? ‘같다’는 포함하지 않는다.</span></li>
-  <li><span><b>조건을 바꿔 본다.</b> 26과 27로 바꿔 대상 수를 표로 적는다.</span></li>
-  <li><span><b>분포를 비교한다.</b> 조건을 건 표본(색 막대)과 전체(회색 막대)를 나란히 본다. 어느 구간이 많이 빠지는가? 아래 표의 ‘남은 비율’을 읽는다.</span></li>
-  <li><span><b>기록을 남긴다.</b> 조건, 남은 수, 분모를 아래 제출 카드에 남긴다.</span></li>
+  <li><span><b>분모부터 확인하세요.</b> ‘조건 없음’을 누르고 전체 341개, 분광 39개인지 세어 보세요. 앞으로 나올 모든 비율의 분모입니다.</span></li>
+  <li><span><b>밝기 조건을 거세요.</b> mag444 &lt; 26.5인 대상만 남기세요. 몇 개가 남고 그중 분광은 몇 개인가요? 26.5와 같은 것은 포함하지 않습니다.</span></li>
+  <li><span><b>조건을 바꿔 보세요.</b> 26과 27로 바꿔 대상 수를 표로 적으세요.</span></li>
+  <li><span><b>분포를 비교하세요.</b> 조건을 건 표본(색 막대)과 전체(회색 막대)를 나란히 보세요. 어느 구간이 많이 빠지나요? 아래 표의 ‘남은 비율’에서 확인하세요.</span></li>
+  <li><span><b>기록을 남기세요.</b> 조건, 남은 수, 분모를 아래 제출 카드에 적으세요.</span></li>
  </ol>
 </section>
 
 <section>
- <h2><span class="n">4</span>예상 결과와 비교한다</h2>
- <p class="sub">책 9장 오른쪽 쪽의 숫자다. 조건을 바꿨다면 값이 달라지는 것이 정상이다. 무엇이 달라졌는지가 이 실습의 핵심이다.</p>
+ <h2><span class="n">4</span>예상 결과와 비교하기</h2>
+ <p class="sub">책 9장 실습의 오른쪽 면에 있는 숫자와 비교합니다. 조건을 바꿨다면 값이 책과 다른 것이 정상이니, 무엇이 달라졌는지 살펴보세요.</p>
  <div class="expect">
-  <h3>밝은 것만 남기면 표본이 가까운 쪽으로 쏠린다</h3>
+  <h3>밝은 것만 남기면 표본이 가까운 쪽으로 쏠립니다</h3>
   <div id="cmp"></div>
-  <p class="note">비교 조건: mag444 &lt; 26.5, 대상 전체 341개. 책의 값은 이 조건에서 230개(분광 33개)가 남고, 26이면 175개(27개), 27이면 286개(37개)라는 것이다. 적색편이 중앙값은 전체 6.13, 통과 5.80, 빠진 111개 7.00이고 5–6 구간은 76%, 9–10 구간은 23%만 남는다.</p>
+  <p class="note">비교 조건: mag444 &lt; 26.5, 대상 전체 341개. 책에서는 이 조건으로 230개(분광 33개)가 남았고, 26이면 175개(27개), 27이면 286개(37개)였습니다. 적색편이 중앙값은 전체 6.13, 통과 5.80, 빠진 111개 7.00이고, 5–6 구간은 76%, 9–10 구간은 23%만 남았습니다.</p>
  </div>
- <h3 style="margin-top:22px;font-size:15px">이렇게 읽는다</h3>
+ <h3 style="margin-top:22px;font-size:15px">결과를 볼 때</h3>
  <ul class="note">
-  <li>밝기 조건은 먼 대상을 더 많이 덜어 낸다. 같은 밝기의 천체라도 멀수록 어둡게 보이기 때문이다. 그래서 ‘밝은 표본에서 적색편이 5–6이 가장 많다’를 ‘그 시대에 작은 붉은 점이 가장 많았다’로 읽으면 안 된다. 표본을 고르는 조건이 분포의 모양을 함께 만든다.</li>
-  <li>33/230을 ‘블랙홀이 확인된 비율’로 쓸 수 없다. 이 열은 적색편이를 잰 방법일 뿐이다. 이 실습으로 질량을 계산하거나 산란 해석을 검증할 수도 없다.</li>
+  <li>밝기 조건을 걸면 먼 대상이 더 많이 빠집니다. 같은 밝기의 천체라도 멀수록 어둡게 보이기 때문입니다. 그래서 밝은 표본에 적색편이 5–6이 가장 많다고 해서 그 시대에 작은 붉은 점이 가장 많았다고 말할 수는 없습니다. 표본을 고르는 조건에 따라 분포의 모양이 달라집니다.</li>
+  <li>33/230을 ‘블랙홀이 확인된 비율’로 쓸 수 없습니다. 이 열은 적색편이를 어떤 방법으로 쟀는지만 나타냅니다. 이 실습으로 질량을 계산하거나 산란 해석을 검증할 수도 없습니다.</li>
  </ul>
  <h3 style="margin-top:22px;font-size:15px">결과가 다르다면</h3>
  <ul class="note">
-  <li>대상 수가 다르면 조건을 ‘≤’로 걸지 않았는지, 숫자 열을 문자로 읽지 않았는지 본다.</li>
-  <li>그래도 다르면 내려받은 원본 Table3.dat의 SHA-256이 27372eee…711de인지 확인한다. 이 페이지의 catalog.csv는 그 변환본이라 지문이 다르다(4b7f690c).</li>
+  <li>대상 수가 다르면 조건을 ‘≤’로 걸지 않았는지, 숫자 열을 문자로 읽지 않았는지 보세요.</li>
+  <li>그래도 다르면 내려받은 원본 Table3.dat의 SHA-256이 27372eee…711de인지 확인하세요. 이 페이지의 catalog.csv는 원본을 변환한 파일이라 지문이 다릅니다(4b7f690c).</li>
  </ul>
 </section>
 
 <section>
  <h2><span class="n">5</span>같은 계산을 코드로</h2>
- <p class="sub">표준 라이브러리만 쓰므로 Python 3만 있으면 된다.</p>
+ <p class="sub">표준 라이브러리만 쓰므로 Python 3만 있으면 됩니다.</p>
 <pre>python3 analysis.py                          # 기본: mag444 &lt; 26.5
 python3 analysis.py --check                  # 책의 예상 결과와 비교
 python3 analysis.py --mag-limit 27           # 조건을 바꿔 보기
@@ -94,16 +94,16 @@ python3 analysis.py --method spec            # 분광 적색편이 39개만 대�
 
 <section>
  <h2><span class="n">6</span>연구 노트</h2>
- <p class="sub">질문은 좁게, 선택과 결과는 따로. 다른 사람이 똑같이 다시 할 수 있게 적는다.</p>
+ <p class="sub">질문은 좁게 잡고, 내가 고른 조건과 나온 결과는 따로 적으세요. 다른 사람이 똑같이 다시 해 볼 수 있어야 합니다.</p>
  <div id="note"></div>
 </section>
 
 <section>
  <h2>다음 걸음</h2>
- <p>같은 조건을 조사 영역별(CEERS, PRIMER-UDS, NGDEEP 등)로 나눠 적용해 보자. 영역마다 남는 비율이 다르다면, 그 차이가 하늘의 차이인지 관측 깊이의 차이인지 먼저 따져 기록해 두자. CSV의 <span class="mono">survey</span> 열을 쓰면 된다.</p>
+ <p>같은 조건을 조사 영역별(CEERS, PRIMER-UDS, NGDEEP 등)로 나눠 적용해 보세요. 영역마다 남는 비율이 다르다면, 하늘이 달라서인지 관측 깊이가 달라서인지 먼저 따져 기록해 두세요. CSV의 <span class="mono">survey</span> 열을 쓰면 됩니다.</p>
 </section>
 </main>
-<footer><div class="wrap">《우주 리서치》 9장 「작은 붉은 점」의 실습 · 자료 이용 조건은 각 출처를 따른다.</div></footer>
+<footer><div class="wrap">《우주 리서치》 9장 「작은 붉은 점」의 실습 · 자료 이용 조건은 각 출처를 따릅니다.</div></footer>
 
 <script src="../assets/lab.js"></script>
 <script>
@@ -142,7 +142,7 @@ function draw(){
     xlabel:"적색편이 z (구간 [z, z+1))", ylabel:"대상 수 (회색: 전체 · 색: 조건을 통과)"
   });
   const tgt = state.meth==="all" ? "전체" : "분광 적색편이만";
-  document.querySelector("#cap").textContent = `${tgt} ${a.base.length}개 중 mag444 < ${Lab.fmt(state.lim,1)}를 통과한 것 ${a.kept.length}개(색 막대). 목록의 줄 수일 뿐 시대별 실제 천체 수가 아니다.`;
+  document.querySelector("#cap").textContent = `${tgt} ${a.base.length}개 중 mag444 < ${Lab.fmt(state.lim,1)}를 통과한 것 ${a.kept.length}개(색 막대). 목록의 줄 수일 뿐 시대별 실제 천체 수가 아닙니다.`;
   document.querySelector("#sum").innerHTML =
     `<tr><th>항목</th><th>값</th></tr>
      <tr><td>분모(대상)</td><td class="num">${a.base.length}</td></tr>

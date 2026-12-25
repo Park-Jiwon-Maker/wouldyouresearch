@@ -54,7 +54,7 @@ const Lab = (() => {
     const W = width(box, o), slim = W < 620;
     const L = slim ? 48 : 64, R = slim ? 20 : 18, inner = W - L - R;
     const legend = o.series.filter(s => s.label), seen = box.clientWidth || W, yl = o.ylabel ? wrap(o.ylabel, Math.min(W, seen) - 8) : [], xl = o.xlabel ? wrap(o.xlabel, W - 12) : [];
-    if (W > seen + 20) yl.push("옆으로 밀면 나머지가 보인다 →");
+    if (W > seen + 20) yl.push("옆으로 밀면 나머지가 보입니다 →");
     let lx = 0, row = 0;
     const lpos = legend.map(s => { const w = tw(s.label) + 36; if (lx && lx + w > (slim ? W - 8 : inner)) { lx = 0; row++; } const q = { x: lx, row }; lx += w; return q; });
     const lrows = legend.length ? row + 1 : 0, bandLab = (o.bands || []).some(b => b.label);
@@ -127,12 +127,12 @@ const Lab = (() => {
   /* compare(target, rows:[{label, mine, expected, tol, digits, unit}]) */
   function compare(target, rows) {
     const box = typeof target === "string" ? document.querySelector(target) : target;
-    let h = '<table class="cmp"><tr><th>항목</th><th>당신의 값</th><th>책의 예상 결과</th><th></th></tr>';
+    let h = '<table class="cmp"><tr><th>항목</th><th>내 값</th><th>책의 예상 결과</th><th></th></tr>';
     for (const r of rows) {
       const same = r.mine != null && Math.abs(r.mine - r.expected) <= (r.tol ?? 0);
       h += `<tr><td>${r.label}</td><td class="mono">${fmt(r.mine, r.digits ?? 2)}${r.unit || ""}</td>` +
            `<td class="mono">${fmt(r.expected, r.digits ?? 2)}${r.unit || ""}</td>` +
-           `<td class="${same ? "ok" : "diff"}">${same ? "같음" : "다름 — 무엇을 바꿨는지 확인"}</td></tr>`;
+           `<td class="${same ? "ok" : "diff"}">${same ? "같음" : "다름 (무엇을 바꿨는지 확인하세요)"}</td></tr>`;
     }
     box.innerHTML = h + "</table>";
   }

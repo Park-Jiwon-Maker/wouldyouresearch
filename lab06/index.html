@@ -16,23 +16,23 @@
  <div class="kick">직접 해보기 06</div>
  <h1>이산화탄소의 봉우리 재기</h1>
  <div class="meta">약 20분 · 브라우저에서 코드 없이 · Python 선택</div>
- <p class="lede">2022년 제임스웹 조기 공개 관측 팀이 첫 이산화탄소 논문과 함께 공개한 WASP-39 b의 투과 스펙트럼을 연다. 같은 통과를 네 연구진이 각자 처리한 결과다. 통과 깊이를 100만 배 해서 ppm으로 바꾼 것 말고는 손대지 않았다. 구간 두 개의 평균을 직접 재고, 경계와 처리팀을 바꿔 가며 어떤 숫자가 흔들리고 어떤 숫자가 버티는지 본다.</p>
+ <p class="lede">2022년 제임스웹 조기 공개 관측 팀이 첫 이산화탄소 논문과 함께 공개한 WASP-39 b의 투과 스펙트럼을 열어 봅니다. 같은 통과를 네 연구진이 각자 처리한 결과입니다. 통과 깊이를 100만 배 해서 ppm으로 바꾼 것 말고는 손대지 않았습니다. 구간 두 개의 평균을 직접 재고, 경계와 처리팀을 바꾸면 어떤 숫자가 달라지고 어떤 숫자가 그대로인지 확인해 보세요.</p>
 </div>
 
 <section>
- <h2><span class="n">1</span>출처부터 확인한다</h2>
- <p class="sub">그래프보다 먼저 읽어야 할 것: 이 자료는 어디서, 무엇으로, 어떻게 만들어졌는가.</p>
+ <h2><span class="n">1</span>출처부터 확인하기</h2>
+ <p class="sub">그래프를 보기 전에, 이 자료를 어디서 무엇으로 어떻게 만들었는지 먼저 확인하세요.</p>
  <table class="prov">
   <tr><td>자료</td><td>JWST Transiting Exoplanet Community Early Release Science Team (2022), WASP-39 b 첫 관측 공개 자료. Zenodo <a href="https://doi.org/10.5281/zenodo.6959427">doi:10.5281/zenodo.6959427</a> (v1, 2022-08-03) · CC BY 4.0</td></tr>
-  <tr><td>무엇을 쟀나</td><td>2022-07-10, 제임스웹 NIRSpec PRISM으로 한 번 관측한 WASP-39 b의 통과. 별빛이 행성에 가려 얼마나 줄었나(통과 깊이)를 파장마다 나타낸 투과 스펙트럼. <b>네 결과는 네 번의 관측이 아니라 한 관측을 네 번 처리한 것이다.</b></td></tr>
-  <tr><td>이 페이지의 처리</td><td>원본 통과 깊이와 양쪽 1σ 오차에 10⁶을 곱해 ppm으로 변환. 파장은 μm 그대로. TIBERIUS의 불량 픽셀 표시(flag)는 보존했고 기본 계산에서는 표시된 18점을 뺀다. 새 보정·재적합·보간 없음. 모두 499행(FIREFLY 95 · TSHIRT 67 · TIBERIUS 243 · EUREKA 94).</td></tr>
+  <tr><td>무엇을 쟀나</td><td>2022-07-10, 제임스웹 NIRSpec PRISM으로 한 번 관측한 WASP-39 b의 통과. 별빛이 행성에 가려 얼마나 줄었나(통과 깊이)를 파장마다 나타낸 투과 스펙트럼. <b>네 결과는 네 번의 관측이 아니라 한 관측을 네 번 처리한 것입니다.</b></td></tr>
+  <tr><td>이 페이지의 처리</td><td>원본 통과 깊이와 양쪽 1σ 오차에 10⁶을 곱해 ppm으로 바꾸었고, 파장은 μm 그대로입니다. TIBERIUS의 불량 픽셀 표시(flag)는 남겨 두었고, 기본 계산에서는 표시된 18점을 뺍니다. 새로 보정하거나 모형을 다시 맞추거나 빈 곳을 보간하지 않았습니다. 모두 499행(FIREFLY 95 · TSHIRT 67 · TIBERIUS 243 · EUREKA 94).</td></tr>
   <tr><td>파일 지문</td><td class="mono" id="hashes">—</td></tr>
  </table>
 </section>
 
 <section>
- <h2><span class="n">2</span>스펙트럼에서 봉우리를 직접 잰다</h2>
- <p class="sub">처리 결과를 고르고, 두 구간의 경계를 바꾼다. 구간은 [시작, 끝)이다: 시작은 넣고 끝은 뺀다. 위쪽 점은 더 밝은 것이 아니라 더 많이 가린 것이다.</p>
+ <h2><span class="n">2</span>스펙트럼에서 봉우리를 직접 재기</h2>
+ <p class="sub">처리 결과를 고르고 두 구간의 경계를 바꿔 보세요. 구간은 [시작, 끝)으로, 시작 값은 넣고 끝 값은 뺍니다. 위쪽 점일수록 더 밝은 것이 아니라 빛을 더 많이 가린 것입니다.</p>
  <div class="controls">
   <div class="ctl"><label for="pipe">처리 결과</label>
    <select id="pipe">
@@ -57,37 +57,37 @@
 <section>
  <h2><span class="n">3</span>해 볼 일</h2>
  <ol class="steps">
-  <li><span><b>출처부터 확인한다.</b> 어느 망원경과 기기로, 언제 관측했는가? 네 처리 결과는 네 번의 관측인가, 한 관측을 네 번 처리한 것인가?</span></li>
-  <li><span><b>축을 읽는다.</b> 위쪽 점은 더 밝은 것이 아니라 더 많이 가린 것이다. 바탕의 21,000ppm 대부분은 행성 몸체의 그림자다.</span></li>
-  <li><span><b>두 구간을 잰다.</b> 4.2–4.5μm의 특징 구간과 3.6–3.9μm의 비교 구간에서 점의 수, 평균, 평균의 차이를 적는다. 경계에 걸친 점은 앞 구간에만 넣는다.</span></li>
-  <li><span><b>경계를 옮겨 본다.</b> 특징 구간을 4.3–4.4μm로 좁히면 차이가 어떻게 바뀌는가? 원하는 답이 나올 때까지 옮겼다면 그것은 사후 탐색이라고 기록한다.</span></li>
-  <li><span><b>처리팀을 바꾼다.</b> TSHIRT, TIBERIUS, EUREKA를 차례로 연다. TIBERIUS에서는 불량 픽셀로 표시된 18점을 뺀다. 무엇이 바뀌고 무엇이 그대로인가?</span></li>
+  <li><span><b>출처부터 확인하세요.</b> 어느 망원경과 기기로, 언제 관측했나요? 네 처리 결과는 네 번의 관측인가요, 한 관측을 네 번 처리한 것인가요?</span></li>
+  <li><span><b>축을 읽으세요.</b> 위쪽 점일수록 빛을 더 많이 가린 것입니다. 바탕의 21,000ppm은 대부분 행성 몸체가 가린 몫입니다.</span></li>
+  <li><span><b>두 구간을 재세요.</b> 4.2–4.5μm의 특징 구간과 3.6–3.9μm의 비교 구간에서 점의 수, 평균, 평균의 차이를 적으세요. 시작 경계에 걸린 점은 넣고 끝 경계에 걸린 점은 뺍니다.</span></li>
+  <li><span><b>경계를 옮겨 보세요.</b> 특징 구간을 4.3–4.4μm로 좁히면 차이가 어떻게 바뀌나요? 원하는 답이 나올 때까지 옮겼다면 사후 탐색이라고 적어 두세요.</span></li>
+  <li><span><b>처리팀을 바꿔 보세요.</b> TSHIRT, TIBERIUS, EUREKA를 차례로 열어 보세요. TIBERIUS에서는 불량 픽셀로 표시된 18점을 뺍니다. 무엇이 바뀌고 무엇이 그대로인가요?</span></li>
  </ol>
 </section>
 
 <section>
- <h2><span class="n">4</span>예상 결과와 비교한다</h2>
- <p class="sub">책 6장 오른쪽 쪽의 숫자다. 조건을 바꿨다면 값이 달라지는 것이 정상이다. 무엇이 달라졌는지가 이 실습의 핵심이다.</p>
+ <h2><span class="n">4</span>예상 결과와 비교하기</h2>
+ <p class="sub">책 6장 실습의 오른쪽 쪽에 있는 숫자입니다. 조건을 바꿨다면 값이 달라지는 것이 정상이니, 무엇이 달라졌는지 살펴보세요.</p>
  <div class="expect">
-  <h3>네 처리 모두 4.35μm 부근이 가장 깊다</h3>
+  <h3>네 처리 모두 4.35μm 부근이 가장 깊습니다</h3>
   <div id="cmp"></div>
-  <p class="note">비교 조건: 특징 구간 [4.2, 4.5) · 비교 구간 [3.6, 3.9) μm, 산술평균, TIBERIUS는 표시된 18점을 뺀 225점. 위 조작판의 구간과 표시 점 설정이 그대로 반영된다. 책의 차이 값은 반올림한 정수(ppm)라 소수점 아래 반올림 범위(±0.5ppm)까지 ‘같음’으로 본다.</p>
+  <p class="note">비교 조건: 특징 구간 [4.2, 4.5) · 비교 구간 [3.6, 3.9) μm, 산술평균, TIBERIUS는 표시된 18점을 뺀 225점. 위에서 정한 구간과 표시 점 설정이 여기에도 그대로 적용됩니다. 책의 차이 값은 반올림한 정수(ppm)이므로 반올림 범위(±0.5ppm) 안이면 ‘같음’으로 봅니다.</p>
  </div>
  <h3 style="margin-top:22px;font-size:15px">읽는 법</h3>
  <ul class="note">
-  <li>봉우리의 위치는 네 처리에서 0.02μm 안에서 일치한다. 처리 방법이 만든 모양이 아니라는 것, 곧 주장의 첫 계단인 ‘측정’이 무엇에 기대고 있는지를 직접 확인한 셈이다. 차이의 크기는 150ppm 정도 갈린다. 점의 간격과 수, 바탕을 다루는 방식이 처리마다 다르기 때문이다.</li>
-  <li>이 숫자로 말할 수 없는 것도 있다. 이산화탄소의 양, 검출의 통계적 강도는 대기 모형을 맞추어야 나온다. 네 결과를 합쳐 오차를 줄일 수도 없다. 같은 관측이기 때문이다.</li>
+  <li>봉우리의 위치는 네 처리에서 0.02μm 안으로 일치합니다. 처리하다 생긴 모양이 아니라는 뜻이니, 주장의 첫 단계인 ‘측정’의 근거를 직접 확인한 셈입니다. 차이의 크기는 150ppm 정도 갈립니다. 점의 간격과 수, 바탕을 다루는 방식이 처리마다 다르기 때문입니다.</li>
+  <li>이 숫자만으로는 알 수 없는 것도 있습니다. 이산화탄소의 양과 검출의 통계적 강도는 대기 모형을 맞추어야 나옵니다. 네 결과는 같은 관측에서 나왔기 때문에 합쳐도 오차가 줄지 않습니다.</li>
  </ul>
  <h3 style="margin-top:22px;font-size:15px">결과가 다르다면</h3>
  <ul class="note">
-  <li>점의 수가 다르면 구간 경계 규칙([4.2, 4.5): 4.2는 넣고 4.5는 뺀다)과 TIBERIUS의 표지 제외를 확인한다.</li>
-  <li>Python 결과가 화면과 다르면 자료 폴더의 provenance 파일로 원본 ZIP의 지문(MD5)부터 대조한다.</li>
+  <li>점의 수가 다르면 구간 경계 규칙([4.2, 4.5): 4.2는 넣고 4.5는 뺍니다)과 TIBERIUS의 표시 점을 뺐는지 확인하세요.</li>
+  <li>Python 결과가 화면과 다르면 자료 폴더의 provenance 파일로 원본 ZIP의 지문(MD5)부터 대조하세요.</li>
  </ul>
 </section>
 
 <section>
  <h2><span class="n">5</span>같은 계산을 코드로</h2>
- <p class="sub">표준 라이브러리만 쓰므로 Python 3만 있으면 된다.</p>
+ <p class="sub">표준 라이브러리만 쓰므로 Python 3만 있으면 됩니다.</p>
 <pre>python3 analysis.py                              # 네 처리 결과의 구간 평균과 차이
 python3 analysis.py --check                      # 책의 예상 결과와 비교
 python3 analysis.py --feature 4.3 4.4            # 특징 구간 좁히기
@@ -104,16 +104,16 @@ python3 analysis.py --keep-flagged               # TIBERIUS 표시 점도 포함
 
 <section>
  <h2><span class="n">6</span>연구 노트</h2>
- <p class="sub">질문은 좁게, 선택과 결과는 따로. 다른 사람이 똑같이 다시 할 수 있게 적는다.</p>
+ <p class="sub">질문은 좁게 잡고, 선택한 것과 결과를 나누어 적으세요. 다른 사람이 보고 똑같이 다시 할 수 있어야 합니다.</p>
  <div id="note"></div>
 </section>
 
 <section>
  <h2>다음 걸음</h2>
- <p>비교 구간을 5.0–5.3μm로 옮겨 다시 계산하고, ‘어떤 파일, 무엇을 바꿨나, 무엇이 유지됐나, 무엇은 판단하지 못했나’ 네 문장으로 기록하자. 같은 자료로 같은 숫자를 얻는 다른 사람이 생기면 재현이 시작된다.</p>
+ <p>비교 구간을 5.0–5.3μm로 옮겨 다시 계산하고, 어떤 파일을 썼는지, 무엇을 바꿨는지, 무엇이 그대로였는지, 무엇은 판단하지 못했는지 네 문장으로 적어 보세요. 다른 사람도 같은 자료로 같은 숫자를 얻으면 재현된 것입니다.</p>
 </section>
 </main>
-<footer><div class="wrap">《우주 리서치》 6장 「다른 행성의 하늘」의 실습 · 자료 이용 조건은 각 출처를 따른다.</div></footer>
+<footer><div class="wrap">《우주 리서치》 6장 「다른 행성의 하늘」의 실습 · 자료 이용 조건은 각 출처를 따릅니다.</div></footer>
 
 <script src="../assets/lab.js"></script>
 <script>
@@ -142,9 +142,9 @@ function summarize(pipe){
   return {p, f, c, top, diff:(f&&c)?f.mean-c.mean:null};
 }
 function validate(){
-  if (![state.fa,state.fb,state.ca,state.cb].every(Number.isFinite)) return "구간 값이 숫자가 아니다.";
-  if (state.fa>=state.fb || state.ca>=state.cb) return "각 구간은 시작이 끝보다 작아야 한다.";
-  if (Math.max(state.fa,state.ca) < Math.min(state.fb,state.cb)) return "두 구간이 겹친다. 겹치지 않게 정한다.";
+  if (![state.fa,state.fb,state.ca,state.cb].every(Number.isFinite)) return "구간 값이 숫자가 아닙니다.";
+  if (state.fa>=state.fb || state.ca>=state.cb) return "각 구간은 시작이 끝보다 작아야 합니다.";
+  if (Math.max(state.fa,state.ca) < Math.min(state.fb,state.cb)) return "두 구간이 겹칩니다. 겹치지 않게 정하세요.";
   return "";
 }
 function draw(){
@@ -171,7 +171,7 @@ function draw(){
   });
   document.querySelector("#cap").textContent =
     `${state.pipe} ${s.p.length}점` + (state.pipe==="TIBERIUS" ? (state.dropFlag ? " (표시 18점 제외)" : " (표시 점 포함 243점)") : "") +
-    ` · 주황 선은 두 구간 [시작, 끝)에 든 점들의 산술평균. 세로 불확실성 막대는 그리지 않았다(csv의 err 열 참고).`;
+    ` · 주황 선은 두 구간 [시작, 끝)에 든 점들의 산술평균입니다. 세로 불확실성 막대는 그리지 않았습니다(csv의 err 열 참고).`;
   const row = (nm, b, a1, a2) => `<tr><td>${nm}</td><td class="num">${a1}–${a2}</td><td class="num">${b?b.n:"—"}</td><td class="num">${b?Lab.fmt(b.mean,1):"—"}</td></tr>`;
   document.querySelector("#tab").innerHTML =
     "<tr><th>구간</th><th>범위 (μm)</th><th>점 수</th><th>평균 (ppm)</th></tr>" +
@@ -207,7 +207,7 @@ function setInputs(a,b,c,d){
   });
   draw();
   document.querySelector("#hashes").textContent = "wasp39b_spectra.csv " + await sha8("data/wasp39b_spectra.csv");
-  Lab.notebook("#note", "lab06", Lab.NOTE("네 처리 결과에서 4.2–4.5μm 구간은 3.6–3.9μm보다 얼마나 더 깊은가? 구간 경계를 옮기면 이 차이는 어떻게 달라지나?"));
+  Lab.notebook("#note", "lab06", Lab.NOTE("네 처리 결과에서 4.2–4.5μm 구간은 3.6–3.9μm보다 얼마나 더 깊은가? 구간 경계를 옮기면 이 차이는 어떻게 달라지는가?"));
 })();
 </script>
 </body>
