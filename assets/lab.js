@@ -110,10 +110,14 @@ const Lab = (() => {
         el("polyline", { points: pts, fill: "none", stroke: col, "stroke-width": sw, "stroke-dasharray": s.dash || "", "stroke-linejoin": "round" }, svg);
       }
     }
+    const used = [];                               // 이미 쓴 이름표의 자리: 겹치면 한 줄 내린다
     (o.vlines || []).forEach(v => {
       el("line", { x1: X(v.x), x2: X(v.x), y1: T, y2: H - B, stroke: v.color || ch, "stroke-width": 1.4, "stroke-dasharray": v.dash || "" }, svg);
       const left = v.label && X(v.x) + 6 + tw(v.label) > W - R;
-      if (v.label) el("text", { x: X(v.x) + (left ? -4 : 4), y: T + 13, "text-anchor": left ? "end" : "start", class: "lab", style: `fill:${v.color || ch}` }, svg).textContent = v.label;
+      const a0 = X(v.x) + (left ? -4 - tw(v.label || "") : 4), a1 = a0 + tw(v.label || ""); let row = 0;
+      while (v.label && used.some(u => u.row === row && a0 < u.a1 + 4 && u.a0 < a1 + 4)) row++;
+      if (v.label) used.push({ a0, a1, row });
+      if (v.label) el("text", { x: X(v.x) + (left ? -4 : 4), y: T + 13 + row * 15, "text-anchor": left ? "end" : "start", class: "lab", style: `fill:${v.color || ch}` }, svg).textContent = v.label;
     });
     xl.forEach((s, i) => el("text", { x: W - R, y: H - B + 38 + i * 16, "text-anchor": "end" }, svg).textContent = s);
     box.innerHTML = "";
@@ -137,7 +141,7 @@ const Lab = (() => {
     box.innerHTML = h + "</table>";
   }
 
-  // ---------- 연구 노트와 제출 카드 (assets/card.js) ----------
+  // ---------- 연구 노트와 실습 결과지 (assets/card.js) ----------
   function notebook(target, labId, question) {
     const s = document.createElement("script");
     s.src = "../assets/card.js";

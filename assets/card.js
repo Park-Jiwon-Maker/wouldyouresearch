@@ -1,4 +1,4 @@
-/* 수업용 흐름: 예측 → 바꿔 보기 → 결과 담기 → 제출 카드.
+/* 수업용 흐름: 예측 → 바꿔 보기 → 결과 담기 → 실습 결과지.
    모든 내용은 이 기기의 브라우저에만 남는다. 어디로도 보내지 않는다. 제출은 학생이 직접 한다. */
 const LabCard = (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -90,7 +90,7 @@ const LabCard = (() => {
   const snap = () => ({ cond: conditions(), res: m.read() });
   const changed = s => s.cond.filter(([k, v]) => (base.cond.find(q => q[0] === k) || [])[1] !== v);
 
-  function figure() {                                        // 지금 그래프를 그림 카드에 넣을 수 있게 색을 굳혀 옮긴다
+  function figure() {                                        // 지금 그래프를 그림 결과지에 넣을 수 있게 색을 굳혀 옮긴다
     const src = $(m.fig || "section .plot svg"); if (!src) return null;
     const c = src.cloneNode(true), A = [src, ...$$("*", src)], B = [c, ...$$("*", c)];
     A.forEach((e, i) => {
@@ -102,7 +102,7 @@ const LabCard = (() => {
     $$("text", c).filter(e => e.textContent.startsWith("옆으로 밀면")).forEach(e => e.remove());
     c.setAttribute("xmlns", "http://www.w3.org/2000/svg"); c.setAttribute("width", w); c.setAttribute("height", h);
     let s = new XMLSerializer().serializeToString(c);
-    // 카드 바탕은 늘 밝다. 어두운 화면에서 그린 그래프는 밝은 화면의 색으로 되돌린다
+    // 결과지 바탕은 늘 밝다. 어두운 화면에서 그린 그래프는 밝은 화면의 색으로 되돌린다
     if (getComputedStyle(document.documentElement).getPropertyValue("--ink").trim().toUpperCase() === "#ECE8E0") {
       const day = { ECE8E0: "#222222", DDD8CE: "#2A2A2A", A39E94: "#6F6B63", "3A3A3A": "#D9D3C8", "16171C": "#FAF8F4" };
       s = s.replace(/#(ECE8E0|DDD8CE|A39E94|3A3A3A|16171C)\b/gi, (_, k) => day[k.toUpperCase()])
@@ -121,7 +121,7 @@ const LabCard = (() => {
     const top = document.createElement("div");
     top.className = "flow";
     top.innerHTML = `<b>수업에서는 이렇게 합니다</b><span>약 ${m.min}분 · 휴대폰, 태블릿, 컴퓨터에서 모두 됩니다</span>
-      <ol><li><a href="#guess">먼저 예측한다</a></li><li><a href="#play">조건 하나를 바꾼다</a></li><li><a href="#card">결과를 담아 제출 카드를 만든다</a></li></ol>`;
+      <ol><li><a href="#guess">먼저 예측한다</a></li><li><a href="#play">조건 하나를 바꾼다</a></li><li><a href="#card">결과를 담아 실습 결과지를 만든다</a></li></ol>`;
     $(".hero").appendChild(top);
     const ctl = $(".controls"), sec = ctl.closest("section");
     const g = document.createElement("div");
@@ -143,10 +143,10 @@ const LabCard = (() => {
       d.appendChild(sm); [...pre.childNodes].filter(n => n !== h).forEach(n => d.appendChild(n)); pre.appendChild(d);
     }
 
-    // 3. 제출 카드
+    // 3. 실습 결과지
     const box = $(target), wrapSec = box.closest("section"); wrapSec.id = "card";
-    const h2 = $("h2", wrapSec); h2.innerHTML = h2.innerHTML.replace("연구 노트", "연구 노트와 제출 카드");
-    const sub = $(".sub", wrapSec); if (sub) sub.textContent = "담은 결과와 내가 쓴 문장으로 카드 한 장을 만듭니다. 카드는 저절로 제출되지 않으니, 저장한 다음 직접 내야 합니다.";
+    const h2 = $("h2", wrapSec); h2.innerHTML = h2.innerHTML.replace("연구 노트", "연구 노트와 실습 결과지");
+    const sub = $(".sub", wrapSec); if (sub) sub.textContent = "담은 결과와 내가 쓴 문장으로 결과지 한 장을 만듭니다. 결과지는 저절로 제출되지 않으니, 저장한 다음 직접 내야 합니다.";
     const w = who();
     box.innerHTML = `<div class="card-form">
       <div class="two"><label>이름<input id="cName" autocomplete="off" value="${esc(w.name)}"></label><label>학번 또는 모둠<input id="cNo" autocomplete="off" value="${esc(w.no)}"></label></div>
@@ -155,8 +155,8 @@ const LabCard = (() => {
       <label>이 결과로는 말할 수 없는 것 <small>${esc(m.limit)}</small><textarea id="cLimit" rows="3">${esc(st.limit)}</textarea></label>
       <label>다음에 바꿔 보고 싶은 것 <small>안 써도 됩니다.</small><textarea id="cNext" rows="2">${esc(st.next)}</textarea></label>
       <p class="need" id="need" role="status"></p>
-      <div class="row"><button class="btn" type="button" id="make">제출 카드 만들기</button><button class="btn ghost" type="button" id="copy">글로 복사</button><button class="btn ghost" type="button" id="wipe">모두 지우기</button></div>
-      <div id="made" hidden><img id="cardImg" alt="제출 카드 그림"><div class="row"><button class="btn" type="button" id="share">그림 저장 · 공유</button></div>
+      <div class="row"><button class="btn" type="button" id="make">실습 결과지 만들기</button><button class="btn ghost" type="button" id="copy">글로 복사</button><button class="btn ghost" type="button" id="wipe">모두 지우기</button></div>
+      <div id="made" hidden><img id="cardImg" alt="실습 결과지 그림"><div class="row"><button class="btn" type="button" id="share">그림 저장 · 공유</button></div>
       <p class="note">단추가 눌리지 않으면 그림을 길게 눌러 사진에 저장하세요.</p></div>
       <p class="note">쓴 내용은 이 기기의 브라우저에만 남습니다. 여럿이 함께 쓰는 기기라면 제출한 뒤 ‘모두 지우기’를 누르세요.</p></div>`;
     [["cSay", "say"], ["cLimit", "limit"], ["cNext", "next"]].forEach(([i, k]) => $("#" + i).oninput = e => { st[k] = e.target.value; save(); });
@@ -171,7 +171,7 @@ const LabCard = (() => {
 
     // 4. 아래에 붙는 막대: 어디에서든 담는다
     const bar = document.createElement("div");
-    bar.className = "bar"; bar.innerHTML = `<span id="barMsg"></span><button type="button" class="btn" id="barSnap">결과 담기</button><a class="btn ghost" href="#card">제출 카드</a>`;
+    bar.className = "bar"; bar.innerHTML = `<span id="barMsg"></span><button type="button" class="btn" id="barSnap">결과 담기</button><a class="btn ghost" href="#card">실습 결과지</a>`;
     document.body.appendChild(bar);
     $("#barSnap").onclick = take;
     if (window.IntersectionObserver) {
@@ -191,7 +191,7 @@ const LabCard = (() => {
     const n = st.snaps.length;
     $("#barMsg").textContent = n ? `담은 결과 ${n}개` : "조건을 바꾼 뒤 담으세요";
     $("#snaps").innerHTML = n ? st.snaps.map((s, i) => `<div class="snap"><button type="button" aria-label="${i + 1}번 결과 빼기" data-i="${i}">빼기</button><b>${i + 1}. ${esc(changed(s).map(([k, v]) => `${k} ${v}`).join(" · ") || "처음 조건 그대로")}</b><span>${s.res.slice(0, 5).map(([k, v]) => `${esc(k)} ${esc(v)}`).join(" / ")}</span></div>`).join("")
-      : `<p class="note">아직 담은 결과가 없습니다. 위 2절에서 조건을 바꾼 뒤 ‘결과 담기’를 누르세요. 처음 조건의 결과는 저절로 카드에 들어갑니다.</p>`;
+      : `<p class="note">아직 담은 결과가 없습니다. 위 2절에서 조건을 바꾼 뒤 ‘결과 담기’를 누르세요. 처음 조건의 결과는 저절로 결과지에 들어갑니다.</p>`;
     $$("#snaps button").forEach(b => b.onclick = () => { st.snaps.splice(+b.dataset.i, 1); save(); paintSnaps(); paintGuess(); });
   }
   function say(msg) { $("#need").textContent = msg; const b = $("#barMsg"); b.textContent = msg; clearTimeout(say.t); say.t = setTimeout(() => { b.textContent = st.snaps.length ? `담은 결과 ${st.snaps.length}개` : "조건을 바꾼 뒤 담으세요"; }, 2600); }
@@ -231,7 +231,7 @@ const LabCard = (() => {
     }
   }
 
-  /* ---------- 카드 그림 ---------- */
+  /* ---------- 결과지 그림 ---------- */
   const F = `"Noto Sans KR","Apple SD Gothic Neo",sans-serif`;
   async function draw() {
     const W = 1080, P = 64, c = document.createElement("canvas"); c.width = W; c.height = 4000;
@@ -274,7 +274,7 @@ const LabCard = (() => {
     const name = `실습${id.slice(3)}_${($("#cNo").value + "_" + $("#cName").value).replace(/[\\/:*?"<>|\s]+/g, "").replace(/^_/, "")}.png`;
     pngFile = new File([blob], name, { type: "image/png" });
     $("#cardImg").src = c.toDataURL("image/png");                    // 길게 눌러 저장할 수 있게 주소가 아니라 그림 자체를 넣는다
-    $("#made").hidden = false; say("카드를 만들었습니다. 저장한 뒤 정해진 곳에 내세요.");
+    $("#made").hidden = false; say("결과지를 만들었습니다. 저장한 뒤 정해진 곳에 내세요.");
     $("#made").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   async function share() {
