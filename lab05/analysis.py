@@ -2,7 +2,7 @@
 
 표준 라이브러리만 쓴다. 실행:  python3 analysis.py           (결과 출력)
                                python3 analysis.py --check   (책의 예상 결과와 비교)
-                               python3 analysis.py --window 2 --range 110 200   (조건 바꾸기)
+                               python3 analysis.py --window 1 --range 110 200   (조건 바꾸기)
 자료: Klenner, Postberg, Sekine (2023) Zenodo 10.5281/zenodo.7703848 (CC BY 4.0) — 지상 LILBID 실험 스펙트럼.
 """
 import argparse
@@ -27,7 +27,7 @@ def sha8(name):
     return hashlib.sha256((HERE / "data" / f"{name}.csv").read_bytes()).hexdigest()[:8]
 
 
-def analyse(rows, window=1.0, lo=20.0, hi=210.0):
+def analyse(rows, window=2.0, lo=20.0, hi=210.0):
     """구간 [lo, hi] 안에서 가장 높은 신호를 1로 다시 맞추고, 각 명목 질량 ±window 안의 최고점을 찾는다."""
     sel = [(m, v) for m, v in rows if lo <= m <= hi]
     top_m, top_v = max(sel, key=lambda r: r[1])
@@ -42,7 +42,7 @@ def analyse(rows, window=1.0, lo=20.0, hi=210.0):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--window", type=float, default=1.0)
+    ap.add_argument("--window", type=float, default=2.0)
     ap.add_argument("--range", type=float, nargs=2, default=(20.0, 210.0))
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()

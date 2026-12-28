@@ -42,7 +42,7 @@
     <option value="phosphite">인산염 + 아인산염 혼합액</option>
    </select></div>
   <div class="ctl"><label>구간</label><div class="seg" id="range"><button data-r="20,210" class="on">전체 20–210</button><button data-r="110,200">확대 110–200</button></div></div>
-  <div class="ctl"><label>봉우리 찾는 범위</label><div class="seg" id="win"><button data-w="1" class="on">±1</button><button data-w="2">±2</button><button data-w="3">±3</button></div></div>
+  <div class="ctl"><label>봉우리 찾는 범위</label><div class="seg" id="win"><button data-w="1">±1</button><button data-w="2" class="on">±2</button><button data-w="3">±3</button></div></div>
   <div class="ctl"><label><input type="checkbox" id="norm"> 구간 안에서 다시 1로 맞추기</label></div>
  </div>
  <div class="plot" id="plot"></div>
@@ -63,15 +63,15 @@
 
 <section>
  <h2><span class="n">4</span>예상 결과와 비교하기</h2>
- <p class="sub">책 5장의 오른쪽 쪽에 있는 숫자입니다. 조건을 바꿨다면 값이 달라지는 것이 정상입니다. 무엇이 얼마나 달라졌는지 살펴보세요.</p>
+ <p class="sub">책 5장의 자료로 미리 계산한 숫자입니다. 조건을 바꿨다면 값이 달라지는 것이 정상입니다. 무엇이 얼마나 달라졌는지 살펴보세요.</p>
  <div class="expect">
   <h3>세 봉우리가 모두 나오지만 높이는 제각각입니다</h3>
   <div id="cmp"></div>
-  <p class="note">비교 조건: 전체 구간 20–210, 범위 ±1, 가장 높은 신호(질량 23 부근의 나트륨 이온)=1. 같은 인산염 계열 봉우리라도 용액의 종류·농도·함께 녹은 물질에 따라 높이가 크게 달라집니다. 혼합액의 187이 가장 낮다고 해서 인산염이 가장 적다고 말할 수는 없습니다.</p>
+  <p class="note">비교 조건: 전체 구간 20–210, 범위 ±2, 가장 높은 신호(질량 23 부근의 나트륨 이온)=1. 같은 인산염 계열 봉우리라도 용액의 종류·농도·함께 녹은 물질에 따라 높이가 크게 달라집니다. 혼합액의 187이 가장 낮다고 해서 인산염이 가장 적다고 말할 수는 없습니다.</p>
  </div>
  <h3 style="margin-top:22px;font-size:15px">결과가 다르다면</h3>
  <ul class="note">
-  <li>봉우리가 정수 위치에 없다고 해서 틀린 것은 아닙니다. 범위를 ±2로 넓혀 보세요.</li>
+  <li>봉우리가 정수 위치에 없다고 해서 틀린 것은 아닙니다. 범위가 ±1이면 봉우리의 꼭대기를 놓칠 수 있습니다.</li>
   <li>구간을 확대하면 기준(최고 신호)이 바뀌어 높이가 커 보입니다. ‘다시 1로 맞추기’가 켜져 있는지 확인하세요.</li>
   <li>Python 결과가 화면과 다르면 파일 지문(SHA256)부터 비교하세요.</li>
  </ul>
@@ -82,7 +82,7 @@
  <p class="sub">표준 라이브러리만 쓰므로 Python 3만 있으면 됩니다.</p>
 <pre>python3 analysis.py                         # 네 용액의 봉우리 위치와 높이
 python3 analysis.py --check                 # 책의 예상 결과와 비교
-python3 analysis.py --window 2 --range 110 200   # 조건을 바꿔 보기</pre>
+python3 analysis.py --window 1 --range 110 200   # 조건을 바꿔 보기</pre>
  <div class="files">
   <a href="analysis.py" download><b>analysis.py</b><span>같은 계산 · 표준 라이브러리</span></a>
   <a href="notebook.ipynb" download><b>notebook.ipynb</b><span>그림과 함께 따라 하기</span></a>
@@ -112,8 +112,8 @@ python3 analysis.py --window 2 --range 110 200   # 조건을 바꿔 보기</pre>
 <script>
 const NAMES = {mix:"혼합액", tri:"Na₃PO₄", di:"Na₂HPO₄", phosphite:"아인산염 혼합"};
 const MARKS = [125, 165, 187];
-const EXPECTED = {tri:0.143, di:0.111, phosphite:0.075, mix:0.025};
-const state = {sol:"mix", lo:20, hi:210, w:1, renorm:false};
+const EXPECTED = {tri:0.143, di:0.111, phosphite:0.223, mix:0.084};
+const state = {sol:"mix", lo:20, hi:210, w:2, renorm:false};
 const data = {};
 
 async function sha8(url){
